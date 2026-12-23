@@ -99,9 +99,18 @@ const filters = [
 
 const personalProjects = [
   {
+    title: 'Gestos',
+    description: 'Reconoce gestos de la mano y expresiones de la cara en tiempo real con la cámara. La detección se ejecuta en el propio navegador con MediaPipe, así que el vídeo no sale del dispositivo.',
+    image: '/images/projects/gestos.webp',
+    alt: 'Pantalla de inicio de Gestos con el esqueleto de una mano haciendo el gesto de victoria',
+    tags: ['MediaPipe', 'JavaScript', 'Visión artificial'],
+    demo: 'https://gestos.joboufra.es/',
+  },
+  {
     title: 'Json To Table',
     description: 'Herramienta para transformar datos JSON en tablas visuales, con backend en Python y frontend en Next.js y Tailwind CSS.',
     image: '/images/projects/jsontotable.webp',
+    alt: 'JSON to Table con un JSON de pedidos a la izquierda y la tabla generada a la derecha',
     tags: ['Python', 'Next.js', 'Web'],
     source: 'https://github.com/Joboufra/pyJsonToTable-Front',
     demo: 'https://jsontotable.joboufra.es/',
@@ -110,6 +119,7 @@ const personalProjects = [
     title: 'QR Creator',
     description: 'Generador de códigos QR personalizados, desplegado en mi clúster personal.',
     image: '/images/projects/qrcreator.webp',
+    alt: 'QR Creator con un código QR generado y las opciones de forma y color',
     tags: ['Python', 'Next.js', 'Web'],
     source: 'https://github.com/Joboufra/qr-creator',
     demo: 'https://qr.joboufra.es/',
@@ -118,14 +128,17 @@ const personalProjects = [
     title: 'Despliegue: NTFY',
     description: 'Plataforma de notificaciones push desplegada en Kubernetes para conectar mis servicios personales.',
     image: '/images/projects/ntfy.webp',
+    alt: 'Formulario para publicar una notificación en ntfy',
     tags: ['Kubernetes', 'Notificaciones', 'Operaciones'],
     source: 'https://ntfy.joboufra.es/docs/',
+    sourceLabel: 'Documentación',
     demo: 'https://ntfy.joboufra.es',
   },
   {
     title: 'V16 Tracker - Ingesta y visualización',
     description: 'Servicio en Python que ingiere y normaliza eventos de balizas V16 desde eTraffic DGT para visualizarlos en Kibana.',
     image: '/images/projects/v16tracker-ingestor.webp',
+    alt: 'Dashboard de Kibana con un mapa de las balizas V16 en España y sus estadísticas',
     tags: ['Python', 'Ingesta', 'Kibana'],
     source: 'https://github.com/Joboufra/v16-tracker-ingestor',
     demo: 'https://kibana.joboufra.es/s/demo/app/r/s/63qmW',
@@ -224,34 +237,44 @@ export default function ProjectsSection() {
         </div>
 
         <div className="mt-12 grid gap-5 md:grid-cols-2">
-          {personalProjects.map((project, index) => (
-            <motion.article
-              key={project.title}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.4, delay: (index % 2) * 0.08 }}
-              className="section-card group overflow-hidden transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-[var(--accent)]"
-            >
-              <div className="relative aspect-[2.4/1] overflow-hidden border-b border-[var(--line)] bg-[var(--paper)]">
-                <Image src={project.image} alt="" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover opacity-75 transition-[opacity,transform] duration-500 group-hover:scale-105 group-hover:opacity-100" />
-              </div>
-              <div className="p-6 sm:p-7">
-                <div className="flex items-start justify-between gap-5">
-                  <h4 className="text-2xl font-medium tracking-[-0.04em] text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]">{project.title}</h4>
-                  <span className="font-mono text-[0.62rem] text-[var(--quiet)]">{String(index + 1).padStart(2, '0')}</span>
+          {personalProjects.map((project, index) => {
+            const featured = index === 0;
+
+            return (
+              <motion.article
+                key={project.title}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.4, delay: featured ? 0 : ((index - 1) % 2) * 0.08 }}
+                className={`section-card group flex flex-col overflow-hidden transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-[var(--accent)] ${featured ? 'md:col-span-2' : ''}`}
+              >
+                <div className="relative aspect-[2.4/1] overflow-hidden border-b border-[var(--line)] bg-[var(--paper)]">
+                  <Image
+                    src={project.image}
+                    alt={project.alt}
+                    fill
+                    sizes={featured ? '(max-width: 1440px) 100vw, 1320px' : '(max-width: 767px) 100vw, (max-width: 1440px) 50vw, 660px'}
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  />
                 </div>
-                <p className="mt-3 max-w-lg text-sm leading-relaxed text-[var(--muted)]">{project.description}</p>
-                <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
-                  {project.tags.map((tag) => <span key={tag} className="font-mono text-[0.6rem] uppercase tracking-[0.12em] text-[var(--quiet)]">{tag}</span>)}
+                <div className="flex flex-1 flex-col p-6 sm:p-7">
+                  <div className="flex items-start justify-between gap-5">
+                    <h4 className={`font-medium tracking-[-0.04em] text-[var(--ink)] transition-colors group-hover:text-[var(--accent)] ${featured ? 'text-3xl sm:text-4xl' : 'text-2xl'}`}>{project.title}</h4>
+                    <span className="font-mono text-[0.62rem] text-[var(--quiet)]">{String(index + 1).padStart(2, '0')}</span>
+                  </div>
+                  <p className="mt-3 max-w-lg text-sm leading-relaxed text-[var(--muted)]">{project.description}</p>
+                  <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
+                    {project.tags.map((tag) => <span key={tag} className="font-mono text-[0.6rem] uppercase tracking-[0.12em] text-[var(--quiet)]">{tag}</span>)}
+                  </div>
+                  <div className={`flex flex-wrap gap-5 pt-7 font-mono text-[0.62rem] uppercase tracking-[0.14em] ${featured ? '' : 'mt-auto'}`}>
+                    {project.source && <a href={project.source} target="_blank" rel="noreferrer" className="editorial-link">{project.sourceLabel ?? 'Ver código'} <span aria-hidden="true">↗</span></a>}
+                    {project.demo && <a href={project.demo} target="_blank" rel="noreferrer" className="editorial-link">Abrir demo <span aria-hidden="true">↗</span></a>}
+                  </div>
                 </div>
-                <div className="mt-7 flex gap-5 font-mono text-[0.62rem] uppercase tracking-[0.14em]">
-                  <a href={project.source} target="_blank" rel="noreferrer" className="editorial-link">Ver código <span aria-hidden="true">↗</span></a>
-                  {project.demo && <a href={project.demo} target="_blank" rel="noreferrer" className="editorial-link">Abrir demo <span aria-hidden="true">↗</span></a>}
-                </div>
-              </div>
-            </motion.article>
-          ))}
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </div>
