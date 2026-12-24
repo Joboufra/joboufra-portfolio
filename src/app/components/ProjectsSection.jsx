@@ -135,6 +135,14 @@ const personalProjects = [
     demo: 'https://ntfy.joboufra.es',
   },
   {
+    title: 'NTFY para Claude Code',
+    description: 'Plugin de Claude Code que avisa en el móvil cuando el agente pide confirmación, termina una tarea o alcanza el límite de uso.',
+    image: '/images/projects/ntfy-claude-code.webp',
+    alt: 'Notificaciones del plugin en ntfy: confirmación requerida, tarea finalizada y límite de uso alcanzado',
+    tags: ['Claude Code', 'Node.js', 'Notificaciones'],
+    source: 'https://github.com/Joboufra/ntfy-claude-code',
+  },
+  {
     title: 'V16 Tracker - Ingesta y visualización',
     description: 'Servicio en Python que ingiere y normaliza eventos de balizas V16 desde eTraffic DGT para visualizarlos en Kibana.',
     image: '/images/projects/v16tracker-ingestor.webp',
