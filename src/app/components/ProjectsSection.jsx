@@ -237,44 +237,40 @@ export default function ProjectsSection() {
         </div>
 
         <div className="mt-12 grid gap-5 md:grid-cols-2">
-          {personalProjects.map((project, index) => {
-            const featured = index === 0;
-
-            return (
-              <motion.article
-                key={project.title}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.4, delay: featured ? 0 : ((index - 1) % 2) * 0.08 }}
-                className={`section-card group flex flex-col overflow-hidden transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-[var(--accent)] ${featured ? 'md:col-span-2' : ''}`}
-              >
-                <div className="relative aspect-[2.4/1] overflow-hidden border-b border-[var(--line)] bg-[var(--paper)]">
-                  <Image
-                    src={project.image}
-                    alt={project.alt}
-                    fill
-                    sizes={featured ? '(max-width: 1440px) 100vw, 1320px' : '(max-width: 767px) 100vw, (max-width: 1440px) 50vw, 660px'}
-                    className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                  />
+          {personalProjects.map((project, index) => (
+            <motion.article
+              key={project.title}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.4, delay: (index % 2) * 0.08 }}
+              className="section-card group flex flex-col overflow-hidden transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-[var(--accent)]"
+            >
+              <div className="relative aspect-[2.4/1] overflow-hidden border-b border-[var(--line)] bg-[var(--paper)]">
+                <Image
+                  src={project.image}
+                  alt={project.alt}
+                  fill
+                  sizes="(max-width: 767px) 100vw, (max-width: 1440px) 50vw, 660px"
+                  className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-6 sm:p-7">
+                <div className="flex items-start justify-between gap-5">
+                  <h4 className="text-2xl font-medium tracking-[-0.04em] text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]">{project.title}</h4>
+                  <span className="font-mono text-[0.62rem] text-[var(--quiet)]">{String(index + 1).padStart(2, '0')}</span>
                 </div>
-                <div className="flex flex-1 flex-col p-6 sm:p-7">
-                  <div className="flex items-start justify-between gap-5">
-                    <h4 className={`font-medium tracking-[-0.04em] text-[var(--ink)] transition-colors group-hover:text-[var(--accent)] ${featured ? 'text-3xl sm:text-4xl' : 'text-2xl'}`}>{project.title}</h4>
-                    <span className="font-mono text-[0.62rem] text-[var(--quiet)]">{String(index + 1).padStart(2, '0')}</span>
-                  </div>
-                  <p className="mt-3 max-w-lg text-sm leading-relaxed text-[var(--muted)]">{project.description}</p>
-                  <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
-                    {project.tags.map((tag) => <span key={tag} className="font-mono text-[0.6rem] uppercase tracking-[0.12em] text-[var(--quiet)]">{tag}</span>)}
-                  </div>
-                  <div className={`flex flex-wrap gap-5 pt-7 font-mono text-[0.62rem] uppercase tracking-[0.14em] ${featured ? '' : 'mt-auto'}`}>
-                    {project.source && <a href={project.source} target="_blank" rel="noreferrer" className="editorial-link">{project.sourceLabel ?? 'Ver código'} <span aria-hidden="true">↗</span></a>}
-                    {project.demo && <a href={project.demo} target="_blank" rel="noreferrer" className="editorial-link">Abrir demo <span aria-hidden="true">↗</span></a>}
-                  </div>
+                <p className="mt-3 max-w-lg text-sm leading-relaxed text-[var(--muted)]">{project.description}</p>
+                <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
+                  {project.tags.map((tag) => <span key={tag} className="font-mono text-[0.6rem] uppercase tracking-[0.12em] text-[var(--quiet)]">{tag}</span>)}
                 </div>
-              </motion.article>
-            );
-          })}
+                <div className="mt-auto flex flex-wrap gap-5 pt-7 font-mono text-[0.62rem] uppercase tracking-[0.14em]">
+                  {project.source && <a href={project.source} target="_blank" rel="noreferrer" className="editorial-link">{project.sourceLabel ?? 'Ver código'} <span aria-hidden="true">↗</span></a>}
+                  {project.demo && <a href={project.demo} target="_blank" rel="noreferrer" className="editorial-link">Abrir demo <span aria-hidden="true">↗</span></a>}
+                </div>
+              </div>
+            </motion.article>
+          ))}
         </div>
       </div>
     </div>
